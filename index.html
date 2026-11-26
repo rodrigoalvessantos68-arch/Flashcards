@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards de estudo</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f2effb; color: #25213b; }
+header { text-align: center; padding: 32px 16px 12px; }
+h1 { margin: 0; }
+main { max-width: 1000px; margin: auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+.cartao { height: 220px; perspective: 1000px; border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.conteudo { position: relative; width: 100%; height: 100%; display: block; transform-style: preserve-3d; transition: transform .55s; }
+.cartao.virado .conteudo { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; backface-visibility: hidden; box-shadow: 0 4px 12px #25213b22; }
+.pergunta { background: #493690; color: white; }
+.resposta { background: #fff; border: 2px solid #493690; transform: rotateY(180deg); }
+.categoria { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.cartao:focus-visible { outline: 3px solid #a05b16; outline-offset: 4px; border-radius: 18px; }
+footer { text-align: center; padding: 24px; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { .conteudo { transition: none; } }
+</style>
+</head>
+<body>
+<header><h1>Flashcards de estudo</h1><p>Toque em um cartão para revelar a resposta.</p></header>
+<main id="cartoes"></main>
+<footer>Projeto de estudo — HTML, CSS e JavaScript</footer>
+<script>
+// Edite as perguntas e respostas para personalizar seu projeto.
+const perguntas = [
+ ['Programação', 'Para que serve o HTML?', 'Para estruturar o conteúdo de uma página web.'],
+ ['Programação', 'Para que serve o CSS?', 'Para definir a aparência e o layout de uma página.'],
+ ['Programação', 'Para que serve o JavaScript?', 'Para adicionar comportamentos e interatividade.'],
+ ['Matemática', 'Quanto é 8 × 7?', '56.'],
+ ['Geografia', 'Qual é a capital do Brasil?', 'Brasília.'],
+ ['Ciências', 'O que é fotossíntese?', 'Processo em que organismos como plantas usam luz para produzir açúcares.']
+];
+for (const [categoria, pergunta, resposta] of perguntas) {
+ const cartao = document.createElement('button');
+ cartao.type = 'button';
+ cartao.className = 'cartao';
+ cartao.setAttribute('aria-pressed', 'false');
+ cartao.setAttribute('aria-label', categoria + ': ' + pergunta);
+ const conteudo = document.createElement('span');
+ conteudo.className = 'conteudo';
+ for (const [classe, texto] of [['pergunta', pergunta], ['resposta', resposta]]) {
+  const face = document.createElement('span');
+  face.className = 'face ' + classe;
+  face.setAttribute('aria-hidden', 'true');
+  const rotulo = document.createElement('span');
+  rotulo.className = 'categoria';
+  rotulo.textContent = categoria;
+  const frase = document.createElement('strong');
+  frase.textContent = texto;
+  face.append(rotulo, frase); conteudo.append(face);
+ }
+ cartao.append(conteudo);
+ cartao.addEventListener('click', () => {
+  const virado = cartao.classList.toggle('virado');
+  cartao.setAttribute('aria-pressed', String(virado));
+  cartao.setAttribute('aria-label', categoria + ': ' + (virado ? resposta : pergunta));
+ });
+ document.querySelector('#cartoes').append(cartao);
+}
+</script>
+</body>
+</html>
